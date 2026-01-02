@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(psb-project-initializer)",
+      "WebFetch(domain:gemini.google.com)"
+    ]
+  }
+}

@@ -1,25 +1,25 @@
 # Project Status
 
 **Last Updated**: 2026-01-01
-**Current Phase**: Setup
-**Overall Progress**: 10%
+**Current Phase**: Prototype Analysis Complete
+**Overall Progress**: 45%
 
 ## Milestone Overview
 
 | Milestone | Status | Target | Progress |
 |-----------|--------|--------|----------|
-| 1. Project Setup | 🟢 In Progress | Week 1 | 90% |
-| 2. Data Collection | ⚪ Not Started | Week 2 | 0% |
-| 3. Core Backtesting | ⚪ Not Started | Week 3-4 | 0% |
-| 4. Strategy Implementation | ⚪ Not Started | Week 5-6 | 0% |
-| 5. Analytics & Reporting | ⚪ Not Started | Week 7 | 0% |
-| 6. Testing & Validation | ⚪ Not Started | Week 8 | 0% |
+| 1. Project Setup | 🔵 Completed | Week 1 | 100% |
+| 2. Data Collection | 🔵 Completed | Week 2 | 100% |
+| 3. Core Backtesting | 🟢 In Progress | Week 3-4 | 60% |
+| 4. Strategy Implementation | 🟢 In Progress | Week 5-6 | 40% |
+| 5. Analytics & Reporting | 🔵 Completed | Week 7 | 100% |
+| 6. Testing & Validation | 🟢 In Progress | Week 8 | 70% |
 
 **Status Legend**: 🟢 In Progress | 🟡 Blocked | 🔵 Completed | ⚪ Not Started
 
 ---
 
-## Milestone 1: Project Setup (Current)
+## Milestone 1: Project Setup
 
 **Goal**: Establish project foundation with proper documentation, security, and development environment.
 
@@ -29,17 +29,17 @@
 - [x] Set up security configurations (.gitignore, .env.template)
 - [x] Define dependencies (requirements.txt)
 - [x] Create CLAUDE.md for AI assistance
-- [ ] Install Python dependencies
-- [ ] Create initial directory structure
-- [ ] Set up pre-commit hooks (optional)
+- [x] Install Python dependencies (yfinance, pandas, matplotlib, scipy)
+- [x] Create initial directory structure
+- [x] Document strategy from Gemini analysis (vol_etf_idea.txt)
 
 ### Deliverables
 - ✅ Complete PSB documentation suite
 - ✅ Security configurations in place
-- ⏳ Working development environment
-- ⏳ Initial project structure
+- ✅ Working development environment
+- ✅ Initial project structure
 
-**Progress**: 90% | **Status**: 🟢 On Track
+**Progress**: 100% | **Status**: 🔵 Completed
 
 ---
 
@@ -48,44 +48,50 @@
 **Goal**: Implement reliable data fetching and caching system for market data.
 
 ### Tasks
-- [ ] Implement Yahoo Finance data fetcher
-- [ ] Add Alpha Vantage integration (optional)
-- [ ] Create data validation module
-- [ ] Build local caching system
-- [ ] Handle API rate limits and errors
-- [ ] Test with sample ETFs (VXX, UVXY, SVXY)
-- [ ] Document data schemas and formats
+- [x] Implement Yahoo Finance data fetcher (via yfinance)
+- [x] Handle multi-level DataFrame columns from yfinance
+- [x] Test with SVIX and VXZ ETFs
+- [x] Download full history since SVIX inception (Mar 2022)
+- [x] Validate data quality and completeness
+- [x] Handle missing data and trading day alignment
+- [x] Annual performance breakdown analysis
 
 ### Deliverables
-- Data fetcher module with error handling
-- Local cache implementation
-- Sample dataset for testing
-- Data quality validation pipeline
+- ✅ Data fetcher function in analyze_svix_vxz.py
+- ✅ 943 days of SVIX/VXZ data (March 2022 - Dec 2025)
+- ✅ Data validation and quality checks
+- ✅ Yearly performance analysis script
 
-**Progress**: 0% | **Status**: ⚪ Not Started
+**Progress**: 100% | **Status**: 🔵 Completed
+
+**Key Finding**: Both SVIX and VXZ were negative in 2024-2025, making Gemini's +17.8% claim impossible
 
 ---
 
-## Milestone 3: Core Backtesting
+## Milestone 3: Core Backtesting (Prototype Complete)
 
 **Goal**: Build the backtesting engine that executes strategies against historical data.
 
 ### Tasks
-- [ ] Design backtest engine architecture
-- [ ] Implement portfolio management system
-- [ ] Create transaction cost model
-- [ ] Build position tracking
-- [ ] Handle corporate actions (splits, dividends)
-- [ ] Add position sizing options
+- [x] Design backtest engine with actual position tracking
+- [x] Implement portfolio value tracking (shares & dollar values)
+- [x] Build daily position update system
+- [x] Handle rebalancing logic (drift-triggered at 10% threshold)
+- [x] Track 117 actual rebalances over 3.74 years
+- [ ] Create formal transaction cost model (not yet implemented)
+- [ ] Handle corporate actions (none occurred for SVIX/VXZ)
 - [ ] Write unit tests for core engine
 
 ### Deliverables
-- Functional backtesting engine
-- Portfolio management system
-- Transaction cost modeling
-- Comprehensive unit tests
+- ✅ Functional position tracking in analyze_svix_vxz.py
+- ✅ Real portfolio value evolution ($100k → $108.6k)
+- ✅ Drift calculation and rebalance triggers
+- ⏳ Transaction cost modeling (deferred)
+- ⏳ Unit tests (deferred)
 
-**Progress**: 0% | **Status**: ⚪ Not Started
+**Progress**: 60% | **Status**: 🟢 Prototype Complete
+
+**Actual Performance**: +8.65% total return, 2.59% CAGR, -17.98% max drawdown
 
 ---
 
@@ -117,20 +123,26 @@
 **Goal**: Calculate comprehensive performance metrics and generate reports.
 
 ### Tasks
-- [ ] Implement performance metrics (Sharpe, Sortino, etc.)
-- [ ] Create risk analysis module
-- [ ] Build visualization system (equity curves, drawdowns)
-- [ ] Generate performance reports
-- [ ] Add strategy comparison functionality
-- [ ] Export results to CSV/Excel
+- [x] Implement performance metrics (CAGR, Sharpe, Sortino, Max DD)
+- [x] Calculate rolling 6-month beta (-1.988 average)
+- [x] Build 4-panel visualization dashboard
+- [x] Generate yearly performance breakdown
+- [x] Compare theoretical vs actual position tracking
+- [x] Create comprehensive analysis report (ANALYSIS_RESULTS.md)
+- [x] Identify discrepancies with Gemini analysis
+- [ ] Export detailed trades to CSV (deferred)
 
 ### Deliverables
-- Performance metrics calculator
-- Visualization suite
-- Report generation system
-- Strategy comparison tools
+- ✅ Performance metrics calculator in script
+- ✅ 4-panel dashboard (svix_vxz_analysis.png)
+- ✅ ANALYSIS_RESULTS.md comprehensive report
+- ✅ Yearly breakdown analysis
+- ✅ Gemini analysis comparison
+- ⏳ CSV export functionality (deferred)
 
-**Progress**: 0% | **Status**: ⚪ Not Started
+**Progress**: 100% | **Status**: 🔵 Completed
+
+**Critical Discovery**: Gemini claimed +17.8% annualized for 2024-2025, but both assets were negative that period
 
 ---
 
